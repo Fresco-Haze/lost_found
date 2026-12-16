@@ -53,7 +53,7 @@ def index():
     status   = request.args.get('status')
     category = request.args.get('category')
     q        = request.args.get('q', '').strip()
-    page     = int(request.args.get('page', 1))
+    page     = request.args.get('page', 1, type=int)
     items    = Item.get_all(status=status, category=category, search=q, page=page)
     return render_template('index.html', items=items, status=status,
                            category=category, q=q, page=page)
@@ -84,7 +84,7 @@ def _report(default_status, template, success_message):
             title       = request.form.get('title', '').strip(),
             description = request.form.get('description', '').strip(),
             category    = request.form.get('category', '').strip(),
-            status      = request.form.get('status', default_status),
+            status      = default_status,
             location    = request.form.get('location', '').strip(),
             date_lost   = request.form.get('date_lost', '').strip(),
             image       = image_filename,

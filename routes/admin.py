@@ -102,6 +102,9 @@ def delete_user(user_id):
     from extensions import db
     user = User.query.get(user_id)
     if user:
+        from models import Item
+        for item in Item.get_by_user(user.id):
+            Item.delete(item.id)
         db.session.delete(user)
         db.session.commit()
         flash('User deleted.', 'success')

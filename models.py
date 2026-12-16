@@ -88,6 +88,7 @@ class Item(db.Model):
     def delete(item_id):
         item = Item.query.get(item_id)
         if item:
+            Match.query.filter((Match.lost_item_id == item_id) | (Match.found_item_id == item_id)).delete()
             db.session.delete(item)
             db.session.commit()
 
@@ -119,7 +120,7 @@ class Match(db.Model):
 
     @staticmethod
     def get_all():
-        return Match.query.order_by(Match.id.desc()).all()
+        return [m for m in Match.query.order_by(Match.id.desc()).all() if m.lost_item and m.found_item]
 
     @staticmethod
     def get_by_id(match_id):
