@@ -56,6 +56,7 @@
     <!-- Right form panel -->
     <div class="panel-right">
       <form method="POST" action="{{ url_for('auth.register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <div class="form-header">
           <div class="form-title">Create your account</div>

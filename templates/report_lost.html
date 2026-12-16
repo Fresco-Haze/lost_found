@@ -74,6 +74,7 @@
     <!-- Right -->
     <div class="report-right">
       <form method="POST" action="{{ url_for('items.report_lost') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="status" value="lost" />
 
         <div class="field">

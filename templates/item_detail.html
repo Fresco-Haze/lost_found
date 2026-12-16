@@ -87,6 +87,7 @@
       {% if item.status != 'claimed' %}
         {% if item.user_id == session['user_id'] or session.get('is_admin') %}
           <form method="POST" action="{{ url_for('items.claim_item', item_id=item.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn-primary" style="margin-top:24px;">
               ✓ Mark as claimed
             </button>

@@ -98,7 +98,6 @@ The files in `scripts/` are manual checks, not an automated suite. Run one from 
 ## Known limitations
 
 - Email addresses are not verified, only the domain is checked
-- No CSRF protection on forms
 - SSL verification is turned off for SMS requests
 - Debug mode is on when run with `python app.py`
 - A default secret key is used if `SECRET_KEY` is not set

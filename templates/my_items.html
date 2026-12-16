@@ -79,6 +79,7 @@
         <!-- Delete button -->
         <div style="padding: 0 16px 16px;">
           <form method="POST" action="{{ url_for('items.delete_item', item_id=item.id) }}" onsubmit="return confirm('Delete this item?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn-danger-outline">
               🗑 Delete
             </button>

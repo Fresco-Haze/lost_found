@@ -9,6 +9,7 @@ Run:
 
 import os
 from flask import Flask
+from flask_wtf.csrf import CSRFProtect
 from config import Config
 from extensions import db
 
@@ -19,6 +20,7 @@ def create_app(config_class=Config):
 
     # Initialise extensions
     db.init_app(app)
+    CSRFProtect(app)
 
     # Create DB tables on first run
     with app.app_context():

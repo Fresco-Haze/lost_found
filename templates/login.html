@@ -44,6 +44,7 @@
       </div>
 
       <form method="POST" action="{{ url_for('auth.login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="form-title">Welcome back</div>
         <div class="form-sub">Sign in with your student email.</div>
         <div class="field">

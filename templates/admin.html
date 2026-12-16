@@ -110,6 +110,7 @@
             <td>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <form method="POST" action="{{ url_for('admin.update_status', item_id=item.id) }}" style="display:flex; gap:4px;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <select name="status" style="background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:4px 8px; border-radius:6px; font-size:12px; outline:none;">
                     <option value="lost"    {% if item.status == 'lost'    %}selected{% endif %}>Lost</option>
                     <option value="found"   {% if item.status == 'found'   %}selected{% endif %}>Found</option>
@@ -119,6 +120,7 @@
                 </form>
                 <a href="{{ url_for('admin.edit_item', item_id=item.id) }}" style="padding:4px 10px; background:rgba(108,99,255,0.15); color:var(--accent); border:1px solid rgba(108,99,255,0.3); border-radius:6px; font-size:12px; text-decoration:none;">✏️ Edit</a>
                 <form method="POST" action="{{ url_for('admin.delete_item', item_id=item.id) }}" onsubmit="return confirm('Delete this item?')">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <button type="submit" class="btn-reject">🗑 Delete</button>
                 </form>
               </div>
@@ -154,10 +156,12 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 {% if not user.is_admin %}
                 <form method="POST" action="{{ url_for('admin.promote_user', user_id=user.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <button type="submit" style="padding:4px 10px; background:rgba(108,99,255,0.15); color:var(--accent); border:1px solid rgba(108,99,255,0.3); border-radius:6px; font-size:12px; cursor:pointer;">⬆️ Promote</button>
                 </form>
                 {% endif %}
                 <form method="POST" action="{{ url_for('admin.delete_user', user_id=user.id) }}" onsubmit="return confirm('Delete this user?')">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <button type="submit" class="btn-reject">🗑 Delete</button>
                 </form>
               </div>

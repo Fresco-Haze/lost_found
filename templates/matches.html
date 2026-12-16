@@ -87,10 +87,12 @@
             <td>
               <div style="display:flex; gap:8px;">
                 <form method="POST" action="{{ url_for('items.update_match_status', match_id=match.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <input type="hidden" name="status" value="approved" />
                   <button type="submit" class="btn-approve">✓ Approve</button>
                 </form>
                 <form method="POST" action="{{ url_for('items.update_match_status', match_id=match.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <input type="hidden" name="status" value="rejected" />
                   <button type="submit" class="btn-reject">✗ Reject</button>
                 </form>
