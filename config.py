@@ -1,6 +1,4 @@
 """
-config.py
-─────────
 All application configuration in one place.
 """
 

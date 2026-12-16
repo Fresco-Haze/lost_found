@@ -1,6 +1,4 @@
 """
-routes/items.py
-───────────────
 Blueprint for item-related routes:
   GET        /                  – browse / home (index)
   GET        /items             – alias (same view)
@@ -28,7 +26,7 @@ from werkzeug.utils import secure_filename
 items_bp = Blueprint('items', __name__)
 
 
-# ─── Auth decorators ──────────────────────────────────────────────────────────
+# Auth decorators
 
 def login_required(f):
     @wraps(f)
@@ -52,7 +50,7 @@ def admin_required(f):
     return decorated
 
 
-# ─── Helpers ──────────────────────────────────────────────────────────────────
+# Helpers
 
 ALLOWED_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp'}
 
@@ -69,7 +67,7 @@ def _save_image(file) -> str | None:
     return filename
 
 
-# ─── Browse / index ───────────────────────────────────────────────────────────
+# Browse / index
 
 @items_bp.route('/')
 @login_required
@@ -91,7 +89,7 @@ def items():
     return redirect(url_for('items.index'))
 
 
-# ─── Report lost ──────────────────────────────────────────────────────────────
+# Report lost
 
 @items_bp.route('/report_lost', methods=['GET', 'POST'])
 @login_required
@@ -118,7 +116,7 @@ def report_lost():
     return render_template('report_lost.html')
 
 
-# ─── Report found ─────────────────────────────────────────────────────────────
+# Report found
 
 @items_bp.route('/report_found', methods=['GET', 'POST'])
 @login_required
@@ -145,7 +143,7 @@ def report_found():
     return render_template('report_found.html')
 
 
-# ─── Item detail & actions ────────────────────────────────────────────────────
+# Item detail & actions
 
 @items_bp.route('/item/<int:item_id>')
 @login_required
@@ -195,7 +193,7 @@ def delete_item(item_id):
     return redirect(url_for('items.my_items'))
 
 
-# ─── Profile ──────────────────────────────────────────────────────────────────
+# Profile
 
 @items_bp.route('/profile', methods=['GET', 'POST'])
 @login_required
@@ -214,7 +212,7 @@ def profile():
     return render_template('profile.html', user=user)
 
 
-# ─── Matches ──────────────────────────────────────────────────────────────────
+# Matches
 
 @items_bp.route('/matches')
 @login_required

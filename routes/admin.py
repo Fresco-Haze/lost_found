@@ -1,6 +1,4 @@
 """
-routes/admin.py
-───────────────
 Blueprint for admin-only routes:
   GET        /admin
   POST       /admin/item/<id>/delete
@@ -19,7 +17,7 @@ from functools import wraps
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 
-# ─── Auth decorator ───────────────────────────────────────────────────────────
+# Auth decorator
 
 def admin_required(f):
     @wraps(f)
@@ -33,7 +31,7 @@ def admin_required(f):
     return decorated
 
 
-# ─── Dashboard ────────────────────────────────────────────────────────────────
+# Dashboard
 
 @admin_bp.route('/')
 @admin_required
@@ -53,7 +51,7 @@ def dashboard():
                            recent_items=recent_items, users=users)
 
 
-# ─── Item management ──────────────────────────────────────────────────────────
+# Item management
 
 @admin_bp.route('/item/<int:item_id>/delete', methods=['POST'])
 @admin_required
@@ -96,7 +94,7 @@ def edit_item(item_id):
     return render_template('admin_edit.html', item=item)
 
 
-# ─── User management ──────────────────────────────────────────────────────────
+# User management
 
 @admin_bp.route('/user/<int:user_id>/promote', methods=['POST'])
 @admin_required

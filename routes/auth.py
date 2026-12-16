@@ -1,6 +1,4 @@
 """
-routes/auth.py
-──────────────
 Blueprint for authentication routes:
   GET/POST  /login
   GET/POST  /register
@@ -16,14 +14,14 @@ from werkzeug.security import generate_password_hash, check_password_hash
 auth_bp = Blueprint('auth', __name__)
 
 
-# ─── Helpers ──────────────────────────────────────────────────────────────────
+# Helpers
 
 def _allowed_email(email: str) -> bool:
     domain = current_app.config['ALLOWED_DOMAIN']
     return email.endswith(domain)
 
 
-# ─── Routes ───────────────────────────────────────────────────────────────────
+# Routes
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():

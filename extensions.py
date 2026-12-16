@@ -1,6 +1,4 @@
 """
-extensions.py
-─────────────
 Shared Flask extensions — imported by models and routes to avoid
 circular import issues.
 """

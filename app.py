@@ -1,6 +1,4 @@
 """
-app.py
-──────
 Application factory.  All routes live in routes/auth.py,
 routes/items.py, and routes/admin.py.
 
