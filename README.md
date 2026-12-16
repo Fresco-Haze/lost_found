@@ -91,7 +91,7 @@ python app.py
 
 For debug mode while developing, add `FLASK_DEBUG=1` to `.env`.
 
-To add sample data: `python seed.py`
+To add sample data: `python seed.py` (prints the test login once; set `SEED_PASSWORD` to choose the password)
 
 To make a registered user an admin: `python -m scripts.make_admin user@students.ku.ac.ke` (log in again afterwards).
 

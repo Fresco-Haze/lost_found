@@ -1,3 +1,5 @@
+import os
+import secrets
 from app import app
 from models import db, User, Item
 from werkzeug.security import generate_password_hash
@@ -6,6 +8,7 @@ with app.app_context():
     # Only insert if no test user exists
     user = User.query.filter_by(email='test@students.ku.ac.ke').first()
     if not user:
+        password = os.environ.get('SEED_PASSWORD') or secrets.token_urlsafe(12)
         user = User(
             first_name='Test',
             last_name='User',
@@ -13,11 +16,12 @@ with app.app_context():
             student_id='A1234567',
             phone='0712345678',
             role='student',
-            password_hash=generate_password_hash('password123'),
+            password_hash=generate_password_hash(password),
         )
         user.is_verified = True
         db.session.add(user)
         db.session.commit()
+        print('Test login:', user.email, password)
     elif not user.is_verified:
         user.is_verified = True
         db.session.commit()
