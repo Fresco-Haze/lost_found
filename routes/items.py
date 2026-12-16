@@ -20,34 +20,10 @@ from flask import (
     Blueprint, render_template, request,
     redirect, url_for, session, flash
 )
-from functools import wraps
+from routes.decorators import login_required, admin_required
 from werkzeug.utils import secure_filename
 
 items_bp = Blueprint('items', __name__)
-
-
-# Auth decorators
-
-def login_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if 'user_id' not in session:
-            flash('Please log in to continue.', 'error')
-            return redirect(url_for('auth.login'))
-        return f(*args, **kwargs)
-    return decorated
-
-
-def admin_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if 'user_id' not in session:
-            return redirect(url_for('auth.login'))
-        if not session.get('is_admin'):
-            flash('Admin access required.', 'error')
-            return redirect(url_for('items.index'))
-        return f(*args, **kwargs)
-    return decorated
 
 
 # Helpers
