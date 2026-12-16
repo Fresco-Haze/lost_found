@@ -22,6 +22,7 @@ def create_app(config_class=Config):
 
     # Create DB tables on first run
     with app.app_context():
+        import models
         db.create_all()
         os.makedirs('static/uploads', exist_ok=True)
 
