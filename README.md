@@ -71,7 +71,7 @@ git clone https://github.com/Fresco-Haze/lost_found.git
 cd lost_found
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install flask flask-sqlalchemy python-dotenv requests google-genai
+pip install -r requirements.txt
 ```
 
 Optionally create a `.env` file:
@@ -93,7 +93,7 @@ To add sample data: `python seed.py`
 
 ## Testing
 
-The `test_*.py` files are manual scripts, not an automated suite. Some call the real APIs, and `test_db_match.py` writes to the local database.
+The files in `scripts/` are manual checks, not an automated suite. Run one from the project root, for example `python -m scripts.test_sms`. Some call the real APIs, and `test_db_match` writes to the local database.
 
 ## Known limitations
 
