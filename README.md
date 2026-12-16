@@ -89,6 +89,8 @@ Run the app:
 python app.py
 ```
 
+For debug mode while developing, add `FLASK_DEBUG=1` to `.env`.
+
 To add sample data: `python seed.py`
 
 ## Testing
@@ -98,7 +100,5 @@ The files in `scripts/` are manual checks, not an automated suite. Run one from 
 ## Known limitations
 
 - Email addresses are not verified, only the domain is checked
-- SSL verification is turned off for SMS requests
-- Debug mode is on when run with `python app.py`
 - Without `SECRET_KEY`, a random key is generated, so a restart logs everyone out
 - Matching runs in a background thread, so a check is lost if the app stops

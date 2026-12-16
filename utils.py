@@ -17,7 +17,6 @@ api_key = os.environ.get('AT_API_KEY', '')
 def send_alert(phone_number, item_title):
     """
     Sends an SMS alert to the user natively via AT's REST API.
-    Bypassing the official SDK to silence Sandbox SSL Errors.
     """
     if not api_key:
         print("Africa's Talking API key not configured. Skipping alert.")
@@ -43,8 +42,7 @@ def send_alert(phone_number, item_title):
     }
     
     try:
-        # verify=False ignores the buggy sandbox SSL
-        response = requests.post(url, data=data, headers=headers, verify=False)
+        response = requests.post(url, data=data, headers=headers)
         print(f"Alert sent to {phone_number}: {response.json()}")
     except Exception as e:
         print(f"Failed to send alert to {phone_number}: {e}")
