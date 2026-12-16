@@ -93,6 +93,8 @@ For debug mode while developing, add `FLASK_DEBUG=1` to `.env`.
 
 To add sample data: `python seed.py`
 
+To make a registered user an admin: `python -m scripts.make_admin user@students.ku.ac.ke` (log in again afterwards).
+
 ## Testing
 
 The files in `scripts/` are manual checks, not an automated suite. Run one from the project root, for example `python -m scripts.test_sms`. Some call the real APIs, and `test_db_match` writes to the local database.
