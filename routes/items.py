@@ -65,58 +65,41 @@ def items():
     return redirect(url_for('items.index'))
 
 
-# Report lost
+# Reporting
+
+def _report(default_status, template, success_message):
+    if request.method == 'POST':
+        from models import Item, Match
+
+        image_filename = _save_image(request.files.get('image'))
+
+        Item.create(
+            title       = request.form.get('title', '').strip(),
+            description = request.form.get('description', '').strip(),
+            category    = request.form.get('category', '').strip(),
+            status      = request.form.get('status', default_status),
+            location    = request.form.get('location', '').strip(),
+            date_lost   = request.form.get('date_lost', '').strip(),
+            image       = image_filename,
+            user_id     = session['user_id'],
+        )
+        Match.auto_match()
+        flash(success_message, 'success')
+        return redirect(url_for('items.index'))
+
+    return render_template(template)
+
 
 @items_bp.route('/report_lost', methods=['GET', 'POST'])
 @login_required
 def report_lost():
-    if request.method == 'POST':
-        from models import Item, Match
+    return _report('lost', 'report_lost.html', 'Item reported successfully!')
 
-        image_filename = _save_image(request.files.get('image'))
-
-        Item.create(
-            title       = request.form.get('title', '').strip(),
-            description = request.form.get('description', '').strip(),
-            category    = request.form.get('category', '').strip(),
-            status      = request.form.get('status', 'lost'),
-            location    = request.form.get('location', '').strip(),
-            date_lost   = request.form.get('date_lost', '').strip(),
-            image       = image_filename,
-            user_id     = session['user_id'],
-        )
-        Match.auto_match()
-        flash('Item reported successfully!', 'success')
-        return redirect(url_for('items.index'))
-
-    return render_template('report_lost.html')
-
-
-# Report found
 
 @items_bp.route('/report_found', methods=['GET', 'POST'])
 @login_required
 def report_found():
-    if request.method == 'POST':
-        from models import Item, Match
-
-        image_filename = _save_image(request.files.get('image'))
-
-        Item.create(
-            title       = request.form.get('title', '').strip(),
-            description = request.form.get('description', '').strip(),
-            category    = request.form.get('category', '').strip(),
-            status      = request.form.get('status', 'found'),
-            location    = request.form.get('location', '').strip(),
-            date_lost   = request.form.get('date_lost', '').strip(),
-            image       = image_filename,
-            user_id     = session['user_id'],
-        )
-        Match.auto_match()
-        flash('Found item reported successfully!', 'success')
-        return redirect(url_for('items.index'))
-
-    return render_template('report_found.html')
+    return _report('found', 'report_found.html', 'Found item reported successfully!')
 
 
 # Item detail & actions
