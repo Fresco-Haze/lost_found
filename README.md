@@ -19,12 +19,12 @@ Students report lost or found items with photos. CampusFind compares lost and fo
 ## How it works
 
 1. A student reports a lost or found item, optionally with a photo (JPG, PNG or WEBP).
-2. CampusFind pairs every lost item with every found item in the same category, skipping pairs already matched.
+2. CampusFind pairs the new item with opposite items in the same category.
 3. Gemini compares title, description, location, date and category.
 4. A match is saved as `pending`, and the person who lost the item gets an SMS if they gave a phone number.
 5. An admin approves or rejects the match.
 
-Matching runs after each new report and when the matches page is opened.
+Matching runs in the background after each new report.
 
 ## Routes
 
@@ -103,4 +103,4 @@ The `test_*.py` files are manual scripts, not an automated suite. Some call the 
 - SSL verification is turned off for SMS requests
 - Debug mode is on when run with `python app.py`
 - A default secret key is used if `SECRET_KEY` is not set
-- Matching runs during page requests, so it slows down as items grow
+- Matching runs in a background thread, so a check is lost if the app stops

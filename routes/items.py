@@ -15,10 +15,11 @@ Blueprint for item-related routes:
 
 import os
 import uuid
+from threading import Thread
 
 from flask import (
     Blueprint, render_template, request,
-    redirect, url_for, session, flash
+    redirect, url_for, session, flash, current_app
 )
 from routes.decorators import login_required, admin_required
 from werkzeug.utils import secure_filename
@@ -67,13 +68,19 @@ def items():
 
 # Reporting
 
+def _match_in_background(app, item_id):
+    with app.app_context():
+        from models import Match
+        Match.auto_match(item_id)
+
+
 def _report(default_status, template, success_message):
     if request.method == 'POST':
-        from models import Item, Match
+        from models import Item
 
         image_filename = _save_image(request.files.get('image'))
 
-        Item.create(
+        item = Item.create(
             title       = request.form.get('title', '').strip(),
             description = request.form.get('description', '').strip(),
             category    = request.form.get('category', '').strip(),
@@ -83,7 +90,8 @@ def _report(default_status, template, success_message):
             image       = image_filename,
             user_id     = session['user_id'],
         )
-        Match.auto_match()
+        app = current_app._get_current_object()
+        Thread(target=_match_in_background, args=(app, item.id), daemon=True).start()
         flash(success_message, 'success')
         return redirect(url_for('items.index'))
 
@@ -177,7 +185,6 @@ def profile():
 @login_required
 def matches():
     from models import Match
-    Match.auto_match()
     all_matches = Match.get_all()
     return render_template('matches.html', matches=all_matches)
 

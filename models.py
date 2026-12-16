@@ -133,9 +133,17 @@ class Match(db.Model):
             db.session.commit()
 
     @staticmethod
-    def auto_match():
+    def auto_match(item_id=None):
         lost_items  = Item.query.filter_by(status='lost').all()
         found_items = Item.query.filter_by(status='found').all()
+        if item_id:
+            item = Item.query.get(item_id)
+            if item and item.status == 'lost':
+                lost_items = [item]
+            elif item and item.status == 'found':
+                found_items = [item]
+            else:
+                return 0
         new_matches = 0
         for lost in lost_items:
             for found in found_items:
@@ -148,7 +156,7 @@ class Match(db.Model):
                 if lost.category == found.category:
                     import utils
                     is_ai_match = utils.evaluate_match_with_ai(lost, found)
-                    if is_ai_match:
+                    if is_ai_match and not Match.query.filter_by(lost_item_id=lost.id, found_item_id=found.id).first():
                         new_matches += 1
                         Match.create(lost.id, found.id)
                         
