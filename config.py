@@ -3,13 +3,14 @@ All application configuration in one place.
 """
 
 import os
+import secrets
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret-change-in-production')
+    SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
     SQLALCHEMY_DATABASE_URI = 'sqlite:///campusfind.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SESSION_PERMANENT = False

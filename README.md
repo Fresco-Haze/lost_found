@@ -77,7 +77,7 @@ pip install -r requirements.txt
 Optionally create a `.env` file:
 
 ```
-SECRET_KEY=change-me
+SECRET_KEY=
 GEMINI_API_KEY=
 AT_USERNAME=sandbox
 AT_API_KEY=
@@ -100,5 +100,5 @@ The files in `scripts/` are manual checks, not an automated suite. Run one from 
 - Email addresses are not verified, only the domain is checked
 - SSL verification is turned off for SMS requests
 - Debug mode is on when run with `python app.py`
-- A default secret key is used if `SECRET_KEY` is not set
+- Without `SECRET_KEY`, a random key is generated, so a restart logs everyone out
 - Matching runs in a background thread, so a check is lost if the app stops
