@@ -131,6 +131,9 @@ def claim_item(item_id):
     if not item:
         flash('Item not found.', 'error')
         return redirect(url_for('items.index'))
+    if item.user_id != session['user_id'] and not session.get('is_admin'):
+        flash('Only the reporter or an admin can mark this as claimed.', 'error')
+        return redirect(url_for('items.item_detail', item_id=item_id))
     Item.update_status(item_id, 'claimed')
     flash('Item marked as claimed.', 'success')
     return redirect(url_for('items.item_detail', item_id=item_id))

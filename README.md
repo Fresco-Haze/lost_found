@@ -36,7 +36,7 @@ Matching runs in the background after each new report.
 | `/items` | GET | Logged in | Redirects to `/` |
 | `/report_lost`, `/report_found` | GET, POST | Logged in | Report an item |
 | `/item/<id>` | GET | Logged in | Item details |
-| `/item/<id>/claim` | POST | Logged in | Mark an item as claimed |
+| `/item/<id>/claim` | POST | Reporter or admin | Mark an item as claimed |
 | `/item/<id>/delete` | POST | Item owner | Delete your item |
 | `/my-items` | GET | Logged in | Your reports |
 | `/profile` | GET, POST | Logged in | Edit name and phone |
@@ -98,7 +98,6 @@ The files in `scripts/` are manual checks, not an automated suite. Run one from 
 ## Known limitations
 
 - Email addresses are not verified, only the domain is checked
-- Any logged-in user can mark any item as claimed
 - No CSRF protection on forms
 - SSL verification is turned off for SMS requests
 - Debug mode is on when run with `python app.py`

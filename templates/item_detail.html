@@ -85,16 +85,12 @@
       <div class="detail-desc">{{ item.description or 'No description provided.' }}</div>
 
       {% if item.status != 'claimed' %}
-        {% if item.user_id != session['user_id'] %}
+        {% if item.user_id == session['user_id'] or session.get('is_admin') %}
           <form method="POST" action="{{ url_for('items.claim_item', item_id=item.id) }}">
             <button type="submit" class="btn-primary" style="margin-top:24px;">
-              ✋ This is mine — Claim Item
+              ✓ Mark as claimed
             </button>
           </form>
-        {% else %}
-          <div style="margin-top:24px; font-size:13px; color:var(--muted);">
-            You reported this item.
-          </div>
         {% endif %}
       {% else %}
         <div style="margin-top:24px; padding:12px 16px; background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.3); border-radius:10px; font-size:13px; color:var(--warning);">
