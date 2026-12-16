@@ -145,5 +145,15 @@
       reader.readAsDataURL(input.files[0]);
     }
   }
+  const reportForm = document.querySelector('form[enctype="multipart/form-data"]');
+  const submitBtn = reportForm.querySelector('button[type="submit"]');
+  reportForm.addEventListener('submit', () => {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+  });
+  window.addEventListener('pageshow', () => {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Report';
+  });
 </script>
 {% endblock %}
